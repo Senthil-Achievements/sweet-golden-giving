@@ -1,0 +1,2672 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sweet Golden Giving · Chocolate &amp; Dignity for Seniors</title>
+  <meta name="description" content="Sweet Golden Giving is a Wake County, NC nonprofit chocolate shop where seniors volunteer, connect, and give back. Every purchase helps fund a nursing-home or memory-care bed.">
+  <meta name="theme-color" content="#3B2314">
+  <meta property="og:title" content="Sweet Golden Giving · Every Sweet Moment Helps Fund a Bed">
+  <meta property="og:description" content="A Wake County nonprofit chocolate shop where seniors volunteer, connect, and help fund long-term care beds for seniors who cannot afford one.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍫</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cocoa: #3B2314;
+      --cocoa-deep: #29170C;
+      --milk: #7B4A2B;
+      --gold: #E3A72F;
+      --gold-dark: #9B6408;
+      --gold-light: #F6D78B;
+      --cream: #FFF8EC;
+      --cream-warm: #F9EEDB;
+      --surface: #FFFDF8;
+      --berry: #B5485B;
+      --ink: #3B2314;
+      --ink-soft: #5C3A24;
+      --line: rgba(59, 35, 20, 0.14);
+      --line-light: rgba(255, 248, 236, 0.18);
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius: 22px;
+      --radius-sm: 14px;
+      --shadow: 0 16px 40px rgba(59, 35, 20, 0.09), 0 3px 10px rgba(59, 35, 20, 0.05);
+      --pad: clamp(18px, 4vw, 48px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--cream);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle tactile paper/cocoa grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-variation-settings: "SOFT" 60, "WONK" 1;
+    }
+
+    p { margin: 0; }
+    a { color: inherit; }
+    svg { display: block; }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -80px;
+      z-index: 1000;
+      background: var(--cocoa);
+      color: var(--cream);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+    .skip-link:focus { top: 16px; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--pad);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    /* Top Scroll Progress Bar (compositor scaleX) */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--berry));
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 600;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* Custom Golden Cursor (Desktop fine pointers only) */
+    .golden-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 215, 139, 0.85) 0%, rgba(227, 167, 47, 0.35) 60%, transparent 100%);
+      box-shadow: 0 0 18px rgba(227, 167, 47, 0.45);
+      pointer-events: none;
+      z-index: 950;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0) scale(1);
+      transition: opacity 0.25s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      display: none;
+    }
+    .golden-cursor.active { opacity: 1; }
+    .golden-cursor.grow {
+      transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0) scale(2.35);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .golden-cursor { display: block; }
+    }
+
+    /* Sticky Navigation */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 400;
+      padding: 16px var(--pad);
+      transition: padding 0.3s ease;
+    }
+    .site-header.scrolled { padding: 10px var(--pad); }
+
+    .nav-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 60px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 248, 236, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(59, 35, 20, 0.12);
+      box-shadow: 0 8px 28px rgba(59, 35, 20, 0.1);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .site-header.scrolled .nav-shell {
+      background: rgba(255, 248, 236, 0.95);
+      box-shadow: 0 12px 34px rgba(59, 35, 20, 0.16);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      min-height: 44px;
+      padding: 4px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex: none;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.08); }
+    .brand-name {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--cocoa);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--cocoa);
+      border-radius: 999px;
+      transition: color 0.2s ease;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 9px;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link:hover::after,
+    .nav-link.is-active::after { transform: scaleX(1); }
+    .nav-link.is-active { color: var(--milk); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--cocoa);
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 1180px;
+      margin: 10px auto 0;
+      padding: 16px 20px 20px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      color: var(--cocoa);
+    }
+    .mobile-drawer a.btn {
+      margin-top: 10px;
+      border-bottom: 0;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 860px) {
+      .nav-links { display: flex; }
+      .menu-toggle, .mobile-drawer, .mobile-drawer.open { display: none; }
+    }
+
+    /* Buttons (Ripple, Shimmer, Pulse, Magnetic) */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.42) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.65s ease;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .btn:hover::before { transform: translateX(120%); }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 10px 20px;
+      font-size: 0.88rem;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: var(--cocoa-deep);
+      box-shadow: 0 8px 24px rgba(227, 167, 47, 0.36);
+    }
+    .btn-gold:hover { transform: translateY(-2px); }
+
+    .btn-pulse {
+      position: relative;
+    }
+    .btn-pulse::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 999px;
+      border: 2px solid rgba(246, 215, 139, 0.72);
+      opacity: 0;
+      animation: goldPulse 2.4s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes goldPulse {
+      0% { transform: scale(0.96); opacity: 0.85; }
+      70% { transform: scale(1.09); opacity: 0; }
+      100% { transform: scale(1.09); opacity: 0; }
+    }
+
+    .btn-ghost {
+      background: rgba(255, 248, 236, 0.12);
+      border-color: rgba(246, 215, 139, 0.65);
+      color: var(--cream);
+      backdrop-filter: blur(8px);
+    }
+    .btn-ghost:hover {
+      background: var(--cream);
+      color: var(--cocoa);
+      border-color: var(--cream);
+    }
+
+    .btn-dark {
+      background: var(--cocoa);
+      color: var(--cream);
+      border-color: var(--cocoa);
+    }
+    .btn-dark:hover {
+      background: var(--milk);
+      border-color: var(--milk);
+      transform: translateY(-2px);
+    }
+
+    .ripple-ink {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: scale(0);
+      animation: ripplePop 0.6s ease-out forwards;
+      pointer-events: none;
+      z-index: 2;
+    }
+    @keyframes ripplePop {
+      to { transform: scale(3.2); opacity: 0; }
+    }
+
+    /* Animated Icon Micro-Interactions */
+    .heart-beat { animation: heartBeat 2.1s ease-in-out infinite; transform-origin: center; }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.16); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.1); }
+      70% { transform: scale(1); }
+    }
+    .icon-wiggle-wrap:hover .icon-wiggle {
+      animation: iconWiggle 0.55s ease;
+    }
+    @keyframes iconWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg) scale(1.06); }
+      65% { transform: rotate(8deg) scale(1.06); }
+    }
+
+    /* ========================= 1. HERO ========================= */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 0 110px;
+      color: var(--cream);
+      background: var(--cocoa-deep);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* Compositor-animated warm gradient (chocolate -> amber -> warm cream glow) */
+    .hero-bg-flow {
+      position: absolute;
+      inset: -25%;
+      z-index: -3;
+      background:
+        radial-gradient(circle at 22% 24%, rgba(123, 74, 43, 0.92) 0%, transparent 48%),
+        radial-gradient(circle at 80% 30%, rgba(227, 167, 47, 0.52) 0%, transparent 46%),
+        radial-gradient(circle at 60% 82%, rgba(255, 248, 236, 0.28) 0%, transparent 50%),
+        linear-gradient(135deg, #29170C 0%, #3B2314 38%, #7B4A2B 74%, #B5762B 100%);
+      animation: gradientDrift 18s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    @keyframes gradientDrift {
+      0% { transform: translate3d(-3%, -2%, 0) scale(1.02); }
+      50% { transform: translate3d(2%, 3%, 0) scale(1.06); }
+      100% { transform: translate3d(4%, -2%, 0) scale(1.03); }
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Melting Chocolate SVG Drips at Top Edge */
+    .hero-drips {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: clamp(72px, 11vw, 138px);
+      z-index: 1;
+      pointer-events: none;
+      color: #241309;
+      transform: translateY(-100%);
+      animation: dripsFall 1.15s 0.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes dripsFall {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+      max-width: 880px;
+    }
+
+    /* Floating Dec 17 Event Badge */
+    .event-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(59, 35, 20, 0.72);
+      border: 1px solid rgba(246, 215, 139, 0.55);
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      animation: fadeSlideUp 0.7s 0.25s ease forwards, ribbonBob 4.2s 1s ease-in-out infinite;
+    }
+    .event-ribbon:hover {
+      background: rgba(227, 167, 47, 0.2);
+      border-color: var(--gold-light);
+    }
+    .ribbon-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(227, 167, 47, 0.28);
+      flex: none;
+    }
+    @keyframes ribbonBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 5.2vw, 4.1rem);
+      line-height: 1.07;
+      color: var(--cream);
+      text-shadow: 0 8px 32px rgba(25, 12, 5, 0.45);
+    }
+
+    /* Word-by-word blur-to-sharp reveal */
+    .hero-word {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(14px);
+      animation: wordReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: calc(0.35s + var(--wi, 0) * 55ms);
+    }
+    .hero-word.em {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+    @keyframes wordReveal {
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+    }
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+      line-height: 1.65;
+      max-width: 58ch;
+      color: rgba(255, 248, 236, 0.92);
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeSlideUp 0.8s 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 4px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeSlideUp 0.8s 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll Cue (Animated Chocolate Square) */
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 48px;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px;
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s 1.45s ease forwards;
+    }
+    .choc-cue {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: linear-gradient(145deg, var(--milk), var(--cocoa));
+      border: 1.5px solid var(--gold-light);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+      animation: cueFloat 2.2s ease-in-out infinite;
+    }
+    @keyframes cueFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(7px); }
+    }
+
+    /* Wavy Section Dividers */
+    .wave-divider {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      pointer-events: none;
+    }
+    .wave-divider svg {
+      width: 112%;
+      height: clamp(44px, 6vw, 84px);
+      margin-left: -6%;
+      transition: transform 0.25s ease-out;
+      will-change: transform;
+    }
+    .wave-hero-to-story {
+      margin-top: -54px;
+      z-index: 3;
+      color: var(--cream);
+    }
+
+    /* ========================= 2. ABOUT US ("Why we started") ========================= */
+    .story-section {
+      position: relative;
+      padding: clamp(56px, 8vw, 96px) 0 clamp(72px, 9vw, 110px);
+      background: var(--cream);
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: clamp(40px, 6vw, 68px);
+    }
+    .section-head h2 {
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
+      color: var(--cocoa);
+      margin-top: 10px;
+    }
+    .section-head p {
+      margin-top: 14px;
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+    }
+
+    .story-layout {
+      display: grid;
+      gap: 36px;
+      align-items: start;
+    }
+    @media (min-width: 920px) {
+      .story-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 52px;
+      }
+    }
+
+    /* Sticky Chocolate Bar Progress (5 Squares Snapping Gold) */
+    .choc-progress-aside {
+      position: sticky;
+      top: 84px;
+      z-index: 20;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      box-shadow: 0 8px 24px rgba(59, 35, 20, 0.08);
+    }
+    .choc-bar-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .choc-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      padding: 8px;
+      border-radius: 12px;
+      background: var(--cocoa);
+    }
+    @media (min-width: 920px) {
+      .choc-progress-aside { padding: 20px; }
+      .choc-bar {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 10px;
+      }
+    }
+    .choc-square {
+      position: relative;
+      min-height: 44px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #623920, #442615);
+      border: 1px solid rgba(246, 215, 139, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 248, 236, 0.72);
+      font-family: var(--serif);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+    .choc-square span { display: none; }
+    @media (min-width: 920px) {
+      .choc-square {
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 8px 12px;
+      }
+      .choc-square span { display: inline; font-family: var(--sans); font-size: 0.78rem; font-weight: 700; }
+    }
+    .choc-square.snapped {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--cocoa-deep);
+      border-color: var(--gold-light);
+      transform: scale(1.04) rotate(-1deg);
+      box-shadow: 0 6px 16px rgba(227, 167, 47, 0.38);
+    }
+
+    /* Story Beats */
+    .beats {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .beat-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(24px, 3.6vw, 38px);
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 24px;
+    }
+    @media (min-width: 720px) {
+      .beat-card.has-art {
+        grid-template-columns: minmax(0, 1.3fr) minmax(180px, 0.7fr);
+        align-items: center;
+      }
+    }
+
+    .beat-num {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--gold-dark);
+      font-size: 0.95rem;
+    }
+    .beat-card h3 {
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      color: var(--cocoa);
+      margin: 6px 0 12px;
+    }
+    .beat-card p { color: var(--ink-soft); }
+    .beat-card p + p { margin-top: 12px; }
+
+    .svg-placeholder {
+      background: var(--cream-warm);
+      border: 1px dashed rgba(123, 74, 43, 0.28);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      display: grid;
+      place-items: center;
+      min-height: 170px;
+    }
+
+    /* Beat 2: NORC Data Visual (16 million & 89% animated ring/bar) */
+    .norc-grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    @media (min-width: 640px) {
+      .norc-grid { grid-template-columns: 1fr 1.25fr; align-items: stretch; }
+    }
+    .norc-stat {
+      background: var(--cocoa);
+      color: var(--cream);
+      border-radius: var(--radius-sm);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .norc-big {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 4.5vw, 3.3rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--gold-light);
+    }
+    .norc-stat small { color: rgba(255, 248, 236, 0.85); font-size: 0.92rem; }
+
+    .norc-ring-card {
+      background: var(--cream-warm);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 98px;
+      height: 98px;
+      flex: none;
+    }
+    .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: rgba(59, 35, 20, 0.14); stroke-width: 10; }
+    .ring-fill {
+      fill: none;
+      stroke: var(--berry);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 264;
+      stroke-dashoffset: 264;
+      transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--cocoa);
+    }
+    .norc-bar-track {
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(59, 35, 20, 0.12);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .norc-bar-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold), var(--berry));
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .beat-card.in-view .norc-bar-fill { transform: scaleX(0.89); }
+
+    .norc-cite {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--milk);
+      font-weight: 500;
+    }
+
+    /* Beat 4: Journey Timeline */
+    .timeline {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+      padding-left: 16px;
+      border-left: 2px solid rgba(227, 167, 47, 0.5);
+    }
+    .tl-item {
+      position: relative;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--cream-warm);
+      border: 1px solid var(--line);
+      opacity: 0;
+      transform: translateX(-14px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--ti, 0) * 120ms);
+    }
+    .beat-card.in-view .tl-item {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 20px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--cream);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .tl-item strong {
+      display: block;
+      font-family: var(--serif);
+      color: var(--cocoa);
+      font-size: 1.05rem;
+    }
+    .tl-item span { font-size: 0.92rem; color: var(--ink-soft); }
+
+    /* Pull Quote */
+    .pull-quote {
+      margin-top: 48px;
+      padding: clamp(28px, 4.5vw, 48px);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, var(--cocoa) 0%, #4E2E1A 100%);
+      color: var(--cream);
+      border-left: 6px solid var(--gold);
+      box-shadow: var(--shadow);
+    }
+    .pull-quote blockquote {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    /* How It Works 3-Card Row (3D Tilt on Hover) */
+    .how-block { margin-top: clamp(52px, 7vw, 84px); }
+    .how-head { margin-bottom: 24px; }
+    .how-head h3 { font-size: clamp(1.65rem, 3vw, 2.3rem); color: var(--cocoa); margin-top: 6px; }
+
+    .how-grid {
+      display: grid;
+      gap: 22px;
+    }
+    @media (min-width: 780px) {
+      .how-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .tilt-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+      will-change: transform;
+    }
+    .tilt-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: 0 22px 48px rgba(227, 167, 47, 0.24);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .tilt-card:hover { border-color: var(--gold); }
+    .tilt-card:hover::after { opacity: 1; }
+
+    .how-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--cream-warm);
+      border: 1px solid rgba(227, 167, 47, 0.45);
+      display: grid;
+      place-items: center;
+      color: var(--cocoa);
+      margin-bottom: 18px;
+    }
+    .tilt-card h4 { font-size: 1.25rem; color: var(--cocoa); margin-bottom: 8px; }
+    .tilt-card p { font-size: 0.95rem; color: var(--ink-soft); }
+
+    /* ========================= 3. DONATE ========================= */
+    .donate-section {
+      position: relative;
+      background: linear-gradient(180deg, var(--cocoa) 0%, var(--cocoa-deep) 100%);
+      color: var(--cream);
+      padding: clamp(64px, 8vw, 108px) 0;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .donate-sparkles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .donate-grid {
+      display: grid;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (min-width: 920px) {
+      .donate-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+        gap: 44px;
+      }
+    }
+
+    .donate-card {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: clamp(26px, 4vw, 42px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+      position: relative;
+    }
+    .donate-card .eyebrow { color: var(--gold-dark); }
+    .donate-card h2 {
+      font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+      color: var(--cocoa);
+      margin: 8px 0 10px;
+    }
+    .donate-sub { color: var(--ink-soft); margin-bottom: 24px; }
+
+    /* Amount Chips */
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+      gap: 10px;
+    }
+    .chip {
+      position: relative;
+      min-height: 52px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--line);
+      background: var(--cream);
+      color: var(--cocoa);
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .chip:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .chip[aria-pressed="true"] {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border-color: var(--gold-dark);
+      color: var(--cocoa-deep);
+      transform: scale(1.03);
+      box-shadow: 0 8px 20px rgba(227, 167, 47, 0.35);
+    }
+
+    .custom-amount-row {
+      margin-top: 14px;
+      display: none;
+    }
+    .custom-amount-row.show { display: block; }
+    .custom-amount-row label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .custom-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .custom-input-box span {
+      position: absolute;
+      left: 16px;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--milk);
+    }
+    .custom-input-box input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 16px 10px 36px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--line);
+      background: var(--cream);
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--cocoa);
+    }
+
+    .donate-note-line {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--cream-warm);
+      border-left: 4px solid var(--gold);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--cocoa);
+      transition: opacity 0.25s ease;
+    }
+
+    .give-btn-wrap { margin-top: 22px; }
+    .give-btn-wrap .btn { width: 100%; font-size: 1.05rem; padding: 15px 24px; }
+    .secure-note {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    /* Decorative Bed Fund Visual */
+    .bed-fund-box {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: var(--radius-sm);
+      background: var(--cocoa);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .bed-svg-wrap { width: 88px; flex: none; }
+    .bed-fill-rect {
+      transform: scaleX(0.35);
+      transform-origin: left center;
+      animation: bedFillGlow 4s ease-in-out infinite alternate;
+    }
+    @keyframes bedFillGlow {
+      from { transform: scaleX(0.45); opacity: 0.8; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+    .bed-fund-box strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--gold-light);
+    }
+
+    /* Event Card (Dec 17) */
+    .event-card {
+      background: rgba(255, 248, 236, 0.08);
+      border: 1px solid rgba(246, 215, 139, 0.35);
+      border-radius: var(--radius);
+      padding: clamp(24px, 3.6vw, 34px);
+      backdrop-filter: blur(10px);
+    }
+    .event-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .cal-tile {
+      width: 68px;
+      height: 74px;
+      border-radius: 14px;
+      background: var(--cream);
+      color: var(--cocoa);
+      overflow: hidden;
+      flex: none;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+    .cal-month {
+      display: block;
+      background: var(--berry);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 4px 0;
+    }
+    .cal-day {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 46px;
+    }
+    .event-head h3 {
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      color: var(--cream);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .cd-cell {
+      background: rgba(255, 248, 236, 0.1);
+      border: 1px solid rgba(246, 215, 139, 0.24);
+      border-radius: 12px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+    .cd-cell b {
+      display: block;
+      font-family: var(--serif);
+      font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+      color: var(--gold-light);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .cd-cell span {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 248, 236, 0.8);
+    }
+
+    .event-tbd {
+      font-size: 0.98rem;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+    }
+    .event-card .btn { width: 100%; }
+
+    /* Other Ways to Help */
+    .other-help {
+      margin-top: 44px;
+      padding-top: 36px;
+      border-top: 1px solid var(--line-light);
+    }
+    .other-help h3 {
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+    .volunteer-need {
+      color: var(--gold-light);
+      margin-bottom: 22px;
+      font-size: 0.98rem;
+    }
+    .help-cards {
+      display: grid;
+      gap: 20px;
+    }
+    @media (min-width: 720px) {
+      .help-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    .help-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 26px;
+      border-radius: var(--radius);
+      background: rgba(255, 248, 236, 0.08);
+      border: 1px solid rgba(246, 215, 139, 0.28);
+      text-decoration: none;
+      color: var(--cream);
+      transition: transform 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
+    }
+    .help-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-light);
+      background: rgba(255, 248, 236, 0.13);
+    }
+    .help-card h4 { font-size: 1.35rem; color: var(--gold-light); }
+    .help-card span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--cream);
+    }
+
+    /* ========================= 4. TESTIMONIALS ("Voices") ========================= */
+    .voices-section {
+      position: relative;
+      padding: clamp(64px, 8vw, 104px) 0;
+      background: var(--cream-warm);
+    }
+    .voices-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+    .voices-head h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--cocoa);
+      margin-top: 8px;
+    }
+    .voices-head p { color: var(--ink-soft); margin-top: 10px; }
+
+    .carousel {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(28px, 5vw, 48px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .quote-mark {
+      width: 44px;
+      height: 44px;
+      color: var(--gold);
+      margin-bottom: 14px;
+      animation: quoteFloat 4s ease-in-out infinite;
+    }
+    @keyframes quoteFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.06); }
+    }
+
+    .carousel-viewport {
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .slide {
+      flex: 0 0 100%;
+      min-width: 100%;
+      padding-right: 4px;
+    }
+    .slide blockquote {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 2.7vw, 1.85rem);
+      line-height: 1.45;
+      color: var(--cocoa);
+    }
+    .slide-meta {
+      margin-top: 20px;
+      font-size: 0.95rem;
+      color: var(--milk);
+      font-weight: 700;
+    }
+    .slide-meta span {
+      display: block;
+      font-weight: 500;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+    }
+
+    .carousel-controls {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .c-dot {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .c-dot::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 99px;
+      background: rgba(59, 35, 20, 0.25);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+    .c-dot[aria-selected="true"]::before {
+      width: 28px;
+      background: var(--gold-dark);
+    }
+    .carousel-arrows { display: flex; gap: 8px; }
+    .c-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--cocoa);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .c-arrow:hover { background: var(--cocoa); color: var(--cream); }
+
+    /* ========================= 5. FOOTER ========================= */
+    .footer-wave {
+      background: var(--cream-warm);
+      line-height: 0;
+    }
+    .footer-wave svg { width: 100%; height: clamp(46px, 6vw, 82px); }
+
+    .site-footer {
+      background: var(--cocoa);
+      color: rgba(255, 248, 236, 0.88);
+      padding: 40px 0 36px;
+    }
+    .footer-grid {
+      display: grid;
+      gap: 32px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid var(--line-light);
+    }
+    @media (min-width: 780px) {
+      .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; align-items: start; }
+    }
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .footer-mission { margin-top: 10px; max-width: 38ch; font-size: 0.95rem; }
+    .footer-col h4 {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .footer-links a,
+    .footer-links button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      color: var(--cream);
+      cursor: pointer;
+      text-align: left;
+    }
+    .footer-links a:hover,
+    .footer-links button:hover { color: var(--gold-light); text-decoration: underline; }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.88rem;
+    }
+
+    .back-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 215, 139, 0.45);
+      background: rgba(255, 248, 236, 0.08);
+      color: var(--gold-light);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .back-top-btn:hover { background: rgba(246, 215, 139, 0.16); }
+    .choc-drop-icon {
+      animation: dropBob 1.9s ease-in-out infinite;
+    }
+    @keyframes dropBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Scroll Reveal Variety */
+    [data-reveal] {
+      opacity: 0;
+      transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    [data-reveal="up"] { transform: translateY(26px); }
+    [data-reveal="left"] { transform: translateX(-26px); }
+    [data-reveal="scale"] { transform: scale(0.95); }
+    [data-reveal].in-view { opacity: 1; transform: none; }
+
+    /* Confetti & Easter Egg Particles */
+    .fx-piece {
+      position: fixed;
+      pointer-events: none;
+      z-index: 960;
+      will-change: transform, opacity;
+    }
+
+    /* Privacy Policy Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      background: rgba(41, 23, 12, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      background: var(--surface);
+      color: var(--ink);
+      max-width: 580px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: var(--radius);
+      padding: clamp(24px, 4vw, 38px);
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.38);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--cocoa);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .modal-panel h3 { font-size: 1.7rem; color: var(--cocoa); margin-bottom: 14px; padding-right: 42px; }
+    .modal-panel h4 { font-family: var(--sans); font-size: 0.95rem; font-weight: 700; color: var(--milk); margin: 16px 0 4px; }
+    .modal-panel p { font-size: 0.95rem; color: var(--ink-soft); }
+
+    /* Tiered Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .hero-word { opacity: 1; filter: none; transform: none; }
+      .hero-sub, .hero-ctas, .event-ribbon, .scroll-cue, [data-reveal], .tl-item {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .hero-drips { transform: none !important; }
+      .wave-divider svg { transform: none !important; }
+      .golden-cursor { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="golden-cursor" id="goldenCursor" aria-hidden="true"></div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a href="#hero" class="brand" id="brandEasterEgg" aria-label="Sweet Golden Giving home">
+        <svg class="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="36" height="36" rx="10" fill="#3B2314"/>
+          <path d="M22 33s-10-6.2-10-13.4a5.8 5.8 0 0 1 10-4 5.8 5.8 0 0 1 10 4C32 26.8 22 33 22 33z" fill="#E3A72F"/>
+          <path d="M22 28v-9.5M22 22c-2-2-4-2-5-1.2M22 24c2-2 4-2 5-1.2" stroke="#3B2314" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Sweet Golden Giving</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#our-story" class="nav-link" data-nav="our-story">Our Story</a>
+        <a href="#donate" class="nav-link" data-nav="donate">Donate</a>
+        <a href="#voices" class="nav-link" data-nav="voices">Voices</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#donate" class="btn btn-gold btn-sm magnetic">Donate</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+      <a href="#our-story">Our Story</a>
+      <a href="#donate">Donate</a>
+      <a href="#voices">Voices</a>
+      <a href="#donate" class="btn btn-gold">Donate now</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. HERO -->
+    <section class="hero" id="hero" aria-label="Sweet Golden Giving introduction">
+      <div class="hero-bg-flow" aria-hidden="true"></div>
+      <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
+
+      <!-- Soft Melting Chocolate SVG Drips at Top Edge -->
+      <svg class="hero-drips" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor" d="M0,0 L1440,0 L1440,36 C1380,36 1365,86 1335,86 C1305,86 1295,38 1245,38 C1190,38 1175,104 1140,104 C1105,104 1095,42 1030,42 C965,42 950,74 915,74 C880,74 865,30 800,30 C740,30 725,94 685,94 C645,94 635,36 565,36 C495,36 485,82 445,82 C405,82 390,34 325,34 C265,34 250,98 210,98 C170,98 158,36 95,36 C45,36 25,68 0,68 Z"/>
+      </svg>
+
+      <div class="wrap">
+        <div class="hero-inner">
+          <a href="#dec17-event" class="event-ribbon">
+            <span class="ribbon-dot" aria-hidden="true"></span>
+            <span>Dec 17 – Senior Citizen Donation Event</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <h1 id="heroHeadline">Every sweet moment helps a senior find safety and dignity in care.</h1>
+
+          <p class="hero-sub">A nonprofit chocolate shop where seniors volunteer, connect, and give back. Every purchase helps fund a bed for someone who can't afford one.</p>
+
+          <div class="hero-ctas">
+            <a href="#donate" class="btn btn-gold btn-pulse magnetic">Donate now</a>
+            <a href="#our-story" class="btn btn-ghost">Our story</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#our-story" class="scroll-cue" aria-label="Scroll down to Our Story">
+        <span>Scroll</span>
+        <span class="choc-cue" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </span>
+      </a>
+    </section>
+
+    <div class="wave-divider wave-hero-to-story" aria-hidden="true">
+      <svg data-wave="0.06" viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path fill="currentColor" d="M0,42 C240,84 480,0 720,42 C960,84 1200,8 1440,42 L1440,80 L0,80 Z"/>
+      </svg>
+    </div>
+
+    <!-- 2. ABOUT US ("Why we started") -->
+    <section class="story-section" id="our-story" aria-labelledby="story-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal="up">
+          <span class="eyebrow">
+            <svg class="heart-beat" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>
+            Our Story
+          </span>
+          <h2 id="story-title">Why we started</h2>
+          <p>Born in Wake County, North Carolina from years of walking beside families facing the hardest transitions in care.</p>
+        </header>
+
+        <div class="story-layout">
+          <!-- Sticky Chocolate Bar Progress (5 Squares) -->
+          <aside class="choc-progress-aside" aria-label="Story progress">
+            <div class="choc-bar-label">
+              <span>5 Story Beats</span>
+              <span id="chocCount">1 / 5</span>
+            </div>
+            <div class="choc-bar">
+              <a href="#beat-1" class="choc-square snapped" data-beat-link="1" aria-label="Beat 1: The heart">1 <span>Heart</span></a>
+              <a href="#beat-2" class="choc-square" data-beat-link="2" aria-label="Beat 2: Forgotten middle">2 <span>The Gap</span></a>
+              <a href="#beat-3" class="choc-square" data-beat-link="3" aria-label="Beat 3: The idea">3 <span>The Idea</span></a>
+              <a href="#beat-4" class="choc-square" data-beat-link="4" aria-label="Beat 4: The journey">4 <span>Journey</span></a>
+              <a href="#beat-5" class="choc-square" data-beat-link="5" aria-label="Beat 5: Today">5 <span>Today</span></a>
+            </div>
+          </aside>
+
+          <!-- 5 Scannable Beats -->
+          <div class="beats">
+            <!-- PHOTO PLACEHOLDER: Replace illustrated SVG placeholders below with real community & chocolate shop photos when available -->
+
+            <!-- Beat 1 -->
+            <article class="beat-card has-art" id="beat-1" data-beat="1" data-reveal="up">
+              <div>
+                <span class="beat-num">01 · Heart</span>
+                <h3>A social worker's witness</h3>
+                <p>As a social worker, I've always had a big heart and a deep desire to improve lives. Through years of working with seniors, I've witnessed the heartbreak that comes when families cannot afford long-term care.</p>
+                <p>I've seen the exhaustion of spouses caring for loved ones who are no longer safe at home, and the tears of children who cannot help their parents get the care they need.</p>
+              </div>
+              <div class="svg-placeholder icon-wiggle-wrap" aria-hidden="true">
+                <!-- PHOTO PLACEHOLDER: Founder / caring hands photo goes here -->
+                <svg class="icon-wiggle" width="120" height="120" viewBox="0 0 120 120" fill="none">
+                  <circle cx="60" cy="60" r="52" fill="#FFF8EC" stroke="#E3A72F" stroke-width="2"/>
+                  <path class="heart-beat" d="M60 76s-22-14-22-28a12 12 0 0 1 22-7.5A12 12 0 0 1 82 48.5C82 62.5 60 76 60 76z" fill="#B5485B"/>
+                  <path d="M30 82c10 10 21 12 30 12s20-2 30-12" stroke="#3B2314" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </article>
+
+            <!-- Beat 2 -->
+            <article class="beat-card" id="beat-2" data-beat="2" data-reveal="left">
+              <div>
+                <span class="beat-num">02 · The Forgotten Middle</span>
+                <h3>Caught between two worlds</h3>
+                <p>Too many middle-income seniors have too much income to qualify for Medicaid, yet too little to afford private-pay care. Families often sacrifice their health, their savings, and their peace of mind trying to bridge the gap.</p>
+
+                <div class="norc-grid">
+                  <div class="norc-stat">
+                    <div class="norc-big"><span class="count-num" data-target="16">0</span> million</div>
+                    <small>Americans projected to make up the "forgotten middle" by 2033</small>
+                  </div>
+                  <div class="norc-ring-card">
+                    <div class="ring-wrap" aria-hidden="true">
+                      <svg viewBox="0 0 100 100">
+                        <circle class="ring-track" cx="50" cy="50" r="42"/>
+                        <circle class="ring-fill" id="norcRing" cx="50" cy="50" r="42"/>
+                      </svg>
+                      <div class="ring-center"><span class="count-num" data-target="89">0</span>%</div>
+                    </div>
+                    <div>
+                      <p style="font-weight:700;color:var(--cocoa)">Will lack the finances to afford a room in a skilled nursing facility.</p>
+                      <div class="norc-bar-track" aria-hidden="true"><div class="norc-bar-fill"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <p class="norc-cite">Source: Research from NORC at the University of Chicago</p>
+              </div>
+            </article>
+
+            <!-- Beat 3 -->
+            <article class="beat-card has-art" id="beat-3" data-beat="3" data-reveal="scale">
+              <div>
+                <span class="beat-num">03 · The Idea</span>
+                <h3>Chocolate + community</h3>
+                <p style="font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--cocoa);">"What if we could merge two things people love, chocolate and community, to serve seniors in need?"</p>
+                <p>That spark became Sweet Golden Giving, a nonprofit chocolate shop where seniors volunteer, connect, and give back.</p>
+              </div>
+              <div class="svg-placeholder icon-wiggle-wrap" aria-hidden="true">
+                <!-- PHOTO PLACEHOLDER: Chocolate shop display photo goes here -->
+                <svg class="icon-wiggle" width="120" height="120" viewBox="0 0 120 120" fill="none">
+                  <rect x="24" y="24" width="72" height="72" rx="14" fill="#3B2314"/>
+                  <rect x="33" y="33" width="24" height="24" rx="5" fill="#7B4A2B" stroke="#E3A72F" stroke-width="1.5"/>
+                  <rect x="63" y="33" width="24" height="24" rx="5" fill="#7B4A2B" stroke="#E3A72F" stroke-width="1.5"/>
+                  <rect x="33" y="63" width="24" height="24" rx="5" fill="#7B4A2B" stroke="#E3A72F" stroke-width="1.5"/>
+                  <rect x="63" y="63" width="24" height="24" rx="5" fill="#E3A72F"/>
+                </svg>
+              </div>
+            </article>
+
+            <!-- Beat 4 -->
+            <article class="beat-card" id="beat-4" data-beat="4" data-reveal="up">
+              <div>
+                <span class="beat-num">04 · The Journey</span>
+                <h3>From a shared vision to open doors</h3>
+                <p>It began in March 2026, when the founder shared the vision with Sara, who immediately said, "I'm in!" Together they researched, reached out, and built partnerships.</p>
+                <div class="timeline" aria-label="Sweet Golden Giving milestones">
+                  <div class="tl-item" style="--ti:0">
+                    <strong>March 2026</strong>
+                    <span>Vision shared with Sara, who immediately said, "I'm in!"</span>
+                  </div>
+                  <div class="tl-item" style="--ti:1">
+                    <strong>First partnerships</strong>
+                    <span>Researching, reaching out, and building community partnerships</span>
+                  </div>
+                  <div class="tl-item" style="--ti:2">
+                    <strong>First shop in a retirement community</strong>
+                    <span>Welcomed inside a local retirement community in Wake County</span>
+                  </div>
+                  <div class="tl-item" style="--ti:3">
+                    <strong>First pop-up events</strong>
+                    <span>Sharing chocolate and raising support across the community</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Beat 5 -->
+            <article class="beat-card has-art" id="beat-5" data-beat="5" data-reveal="left">
+              <div>
+                <span class="beat-num">05 · Today</span>
+                <h3>Purpose behind every counter</h3>
+                <p>Based in Wake County, NC, we are surrounded by vibrant retirement communities. One community graciously welcomed our first shop inside its facility.</p>
+                <p>Residents beam with pride serving chocolate to friends and visitors, knowing each sweet moment helps another senior find safety and dignity in care.</p>
+              </div>
+              <div class="svg-placeholder icon-wiggle-wrap" aria-hidden="true">
+                <!-- PHOTO PLACEHOLDER: Residents serving chocolate photo goes here -->
+                <svg class="icon-wiggle" width="120" height="120" viewBox="0 0 120 120" fill="none">
+                  <circle cx="44" cy="44" r="14" fill="#E3A72F"/>
+                  <circle cx="78" cy="46" r="13" fill="#7B4A2B"/>
+                  <path d="M22 90c0-13 10-22 22-22s22 9 22 22" fill="#3B2314"/>
+                  <path d="M56 90c0-12 10-20 22-20s20 8 20 20" fill="#7B4A2B"/>
+                  <path d="M60 32l4 7 8 1-6 6 1 8-7-4-7 4 1-8-6-6 8-1z" fill="#B5485B"/>
+                </svg>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Closing Pull-Quote -->
+        <div class="pull-quote" data-reveal="scale">
+          <blockquote>"We are the first nonprofit dedicated to funding long-term care for middle-income seniors. While many organizations help seniors remain safely at home, we step in when home is no longer feasible, offering hope, honor, and compassion to families facing the hardest transitions."</blockquote>
+        </div>
+
+        <!-- How It Works (3 Animated Tilt Cards) -->
+        <div class="how-block">
+          <div class="how-head" data-reveal="up">
+            <span class="eyebrow">How It Works</span>
+            <h3>Three steps from sweet moments to safe care</h3>
+          </div>
+          <div class="how-grid">
+            <div class="tilt-card icon-wiggle-wrap" data-reveal="up">
+              <div class="how-icon">
+                <svg class="icon-wiggle" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <h4>1. Seniors volunteer and serve chocolate</h4>
+              <p>Residents connect with neighbors and visitors while running the shop with pride and joy.</p>
+            </div>
+            <div class="tilt-card icon-wiggle-wrap" data-reveal="up">
+              <div class="how-icon">
+                <svg class="icon-wiggle" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 12h16M12 4v16"/>
+                </svg>
+              </div>
+              <h4>2. Every purchase funds a bed</h4>
+              <p>Proceeds and community gifts go toward funding nursing-home and memory-care beds.</p>
+            </div>
+            <div class="tilt-card icon-wiggle-wrap" data-reveal="up">
+              <div class="how-icon">
+                <svg class="icon-wiggle" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 14h18M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/>
+                </svg>
+              </div>
+              <h4>3. A senior gets care with dignity</h4>
+              <p>Seniors who cannot afford private care receive a safe, honoring place to belong.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave-divider" style="background:var(--cream);color:var(--cocoa)" aria-hidden="true">
+      <svg data-wave="-0.06" viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path fill="currentColor" d="M0,28 C300,82 600,0 920,44 C1150,74 1320,24 1440,34 L1440,80 L0,80 Z"/>
+      </svg>
+    </div>
+
+    <!-- 3. DONATE -->
+    <section class="donate-section" id="donate" aria-labelledby="donate-title">
+      <canvas class="donate-sparkles" id="donateSparkles" aria-hidden="true"></canvas>
+
+      <div class="wrap">
+        <div class="donate-grid">
+          <!-- Donation Selector Card -->
+          <div class="donate-card" data-reveal="up">
+            <span class="eyebrow">Support Care</span>
+            <h2 id="donate-title">Your gift helps fund a bed.</h2>
+            <p class="donate-sub">Donations help fund a nursing-home or memory-care bed for a senior who cannot afford one.</p>
+
+            <div class="chips" role="group" aria-label="Choose a donation amount">
+              <button type="button" class="chip" data-amount="10" aria-pressed="false">$10</button>
+              <button type="button" class="chip" data-amount="25" aria-pressed="false">$25</button>
+              <button type="button" class="chip" data-amount="50" aria-pressed="true">$50</button>
+              <button type="button" class="chip" data-amount="100" aria-pressed="false">$100</button>
+              <button type="button" class="chip" data-amount="other" aria-pressed="false">Other</button>
+            </div>
+
+            <div class="custom-amount-row" id="customAmountRow">
+              <label for="customAmountInput">Enter custom amount (optional)</label>
+              <div class="custom-input-box">
+                <span aria-hidden="true">$</span>
+                <input type="number" id="customAmountInput" min="1" step="1" inputmode="numeric" placeholder="75">
+              </div>
+            </div>
+
+            <p class="donate-note-line" id="donateRotatingLine" aria-live="polite">Every gift moves a senior closer to safe, dignified care.</p>
+
+            <div class="give-btn-wrap">
+              <a href="https://givebutter.com/support-sweet-golden-giving-264r8n" target="_blank" rel="noopener" class="btn btn-gold btn-pulse magnetic" id="givebutterBtn">
+                Give with Givebutter
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+            <p class="secure-note">Secure donations are processed by Givebutter</p>
+
+            <!-- Decorative Animated Bed Fund Visual -->
+            <div class="bed-fund-box">
+              <div class="bed-svg-wrap" aria-hidden="true">
+                <svg viewBox="0 0 100 64" fill="none">
+                  <defs>
+                    <clipPath id="bedFillClip">
+                      <rect class="bed-fill-rect" x="8" y="18" width="84" height="32" rx="6"/>
+                    </clipPath>
+                  </defs>
+                  <path d="M10 52V20M90 52V32M10 42h80" stroke="#F6D78B" stroke-width="3.5" stroke-linecap="round"/>
+                  <rect x="16" y="25" width="18" height="11" rx="5" fill="rgba(255,248,236,0.22)"/>
+                  <rect x="12" y="31" width="76" height="10" rx="4" fill="rgba(255,248,236,0.16)"/>
+                  <g clip-path="url(#bedFillClip)">
+                    <rect x="16" y="25" width="18" height="11" rx="5" fill="#F6D78B"/>
+                    <rect x="12" y="31" width="76" height="10" rx="4" fill="#E3A72F"/>
+                  </g>
+                </svg>
+              </div>
+              <div>
+                <strong>Every gift fills the bed</strong>
+                <span style="font-size:0.88rem;color:rgba(255,248,236,0.84)">Every contribution brings safety and warmth closer to a senior waiting for care.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event Card: Dec 17 -->
+          <aside class="event-card" id="dec17-event" data-reveal="scale" aria-labelledby="event-title">
+            <div class="event-head">
+              <div class="cal-tile" aria-hidden="true">
+                <span class="cal-month">DEC</span>
+                <span class="cal-day">17</span>
+              </div>
+              <div>
+                <span class="eyebrow" style="color:var(--gold-light)">Upcoming Event</span>
+                <h3 id="event-title">Dec 17: Senior Citizen Donation Event</h3>
+              </div>
+            </div>
+
+            <div class="countdown-grid" id="eventCountdown" aria-label="Countdown to December 17, 2026">
+              <div class="cd-cell"><b id="cdDays">--</b><span>Days</span></div>
+              <div class="cd-cell"><b id="cdHours">--</b><span>Hours</span></div>
+              <div class="cd-cell"><b id="cdMins">--</b><span>Mins</span></div>
+              <div class="cd-cell"><b id="cdSecs">--</b><span>Secs</span></div>
+            </div>
+
+            <p class="event-tbd">Time and location details coming soon.</p>
+            <!-- CLIENT TODO: Add confirmed event time here -->
+            <!-- CLIENT TODO: Add confirmed event address here -->
+            <!-- CLIENT TODO: Add confirmed RSVP link here -->
+
+            <a href="https://givebutter.com/support-sweet-golden-giving-264r8n" target="_blank" rel="noopener" class="btn btn-gold magnetic">
+              Donate for the event
+            </a>
+          </aside>
+        </div>
+
+        <!-- Other Ways to Help -->
+        <div class="other-help" data-reveal="up">
+          <h3>Other ways to help</h3>
+          <p class="volunteer-need">We're looking for a grant researcher/writer and a social media &amp; marketing volunteer.</p>
+          <div class="help-cards">
+            <a href="mailto:sara@sweetgoldengiving.org?cc=amanda@sweetgoldengiving.org&subject=Volunteer%20with%20Sweet%20Golden%20Giving" class="help-card icon-wiggle-wrap">
+              <div>
+                <h4>Volunteer with us</h4>
+                <p>Lend your time, heart, or specialized skills—including grant research/writing and social media &amp; marketing.</p>
+              </div>
+              <span>Email Sara &amp; Amanda to volunteer <span class="icon-wiggle" aria-hidden="true">→</span></span>
+            </a>
+            <a href="mailto:amanda@sweetgoldengiving.org?cc=sara@sweetgoldengiving.org&subject=Partner%20with%20Sweet%20Golden%20Giving" class="help-card icon-wiggle-wrap">
+              <div>
+                <h4>Partner with us (sponsor, donate, or host an event)</h4>
+                <p>Retirement communities, local businesses, and neighbors can help create more sweet moments together.</p>
+              </div>
+              <span>Email Amanda &amp; Sara to partner <span class="icon-wiggle" aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave-divider" style="background:var(--cocoa-deep);color:var(--cream-warm)" aria-hidden="true">
+      <svg data-wave="0.06" viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path fill="currentColor" d="M0,44 C320,4 640,80 960,38 C1180,10 1320,48 1440,36 L1440,80 L0,80 Z"/>
+      </svg>
+    </div>
+
+    <!-- 4. TESTIMONIALS ("Voices") -->
+    <section class="voices-section" id="voices" aria-labelledby="voices-title">
+      <div class="wrap">
+        <header class="voices-head" data-reveal="up">
+          <span class="eyebrow">Voices</span>
+          <h2 id="voices-title">From our founders</h2>
+          <p id="voicesSubtitle">Words at the heart of Sweet Golden Giving.</p>
+        </header>
+
+        <div class="carousel" id="voicesCarousel" role="region" aria-roledescription="carousel" aria-labelledby="voices-title">
+          <svg class="quote-mark" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+            <path d="M18 14c-6 4-10 10-10 17 0 5 3.6 9 8.5 9 4.4 0 7.8-3.4 7.8-7.7 0-4.2-3.1-7.4-7.2-7.6.6-3.3 2.7-6.1 5.9-8.1L18 14zm20 0c-6 4-10 10-10 17 0 5 3.6 9 8.5 9 4.4 0 7.8-3.4 7.8-7.7 0-4.2-3.1-7.4-7.2-7.6.6-3.3 2.7-6.1 5.9-8.1L38 14z"/>
+          </svg>
+
+          <div class="carousel-viewport" id="carouselViewport">
+            <div class="carousel-track" id="carouselTrack" aria-live="polite"></div>
+          </div>
+
+          <div class="carousel-controls">
+            <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Choose a voice"></div>
+            <div class="carousel-arrows">
+              <button type="button" class="c-arrow" id="prevVoice" aria-label="Previous voice">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="c-arrow" id="nextVoice" aria-label="Next voice">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. FOOTER -->
+  <div class="footer-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path fill="#E3A72F" d="M0,40 C360,84 720,0 1080,44 C1260,64 1360,36 1440,28 L1440,80 L0,80 Z"/>
+      <path fill="#3B2314" d="M0,48 C360,92 720,8 1080,52 C1260,72 1360,44 1440,36 L1440,80 L0,80 Z"/>
+    </svg>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Sweet Golden Giving</div>
+          <p class="footer-mission">A nonprofit chocolate shop where seniors volunteer, connect, and help fund nursing-home and memory-care beds.</p>
+          <p style="margin-top:16px">
+            <a href="#donate" class="btn btn-gold btn-sm magnetic">Donate</a>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="#our-story">Our Story</a>
+            <a href="#donate">Donate</a>
+            <a href="#voices">Voices</a>
+            <button type="button" id="openPrivacyBtn">Privacy Policy</button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-links">
+            <a href="mailto:sara@sweetgoldengiving.org">sara@sweetgoldengiving.org</a>
+            <a href="mailto:amanda@sweetgoldengiving.org">amanda@sweetgoldengiving.org</a>
+            <span style="min-height:44px;display:inline-flex;align-items:center;">Wake County, North Carolina</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Sweet Golden Giving, a nonprofit.</span>
+        <button type="button" class="back-top-btn" id="backToTopBtn" aria-label="Back to top">
+          <svg class="choc-drop-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C9.5 6.5 5 11.2 5 15.2A7 7 0 0 0 19 15.2C19 11.2 14.5 6.5 12 2z"/>
+          </svg>
+          <span>Back to top</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DRAFT: for client review -->
+  <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" aria-hidden="true">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="closePrivacyBtn" aria-label="Close privacy policy">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <h3 id="privacyTitle">Privacy Policy (Draft)</h3>
+      <p>Sweet Golden Giving respects the privacy of our visitors, volunteers, partners, and donors.</p>
+      <h4>Information we collect</h4>
+      <p>This website does not track you with third-party advertising cookies. If you reach out to volunteer or partner with us via email, we use your contact details solely to respond to your inquiry.</p>
+      <h4>Donations</h4>
+      <p>Online donations are processed securely by Givebutter. Payment details are handled directly by Givebutter under their privacy and security standards and are never stored on this website.</p>
+      <h4>No selling of data</h4>
+      <p>We never sell, rent, or trade donor, volunteer, or visitor information to any third party.</p>
+      <h4>How to contact us</h4>
+      <p>For privacy questions, please email <a href="mailto:sara@sweetgoldengiving.org">sara@sweetgoldengiving.org</a> or <a href="mailto:amanda@sweetgoldengiving.org">amanda@sweetgoldengiving.org</a>.</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Client: add real testimonials here as { quote: "...", name: "...", role: "..." }
+      const TESTIMONIALS = [];
+
+      const FOUNDER_VOICES = [
+        {
+          quote: 'Every purchase helps fund a nursing-home or memory-care bed for someone who cannot afford it.',
+          name: 'Sweet Golden Giving',
+          role: 'Our mission'
+        },
+        {
+          quote: 'Residents beam with pride as they serve chocolate to friends and visitors.',
+          name: 'Sweet Golden Giving',
+          role: 'Wake County, North Carolina'
+        },
+        {
+          quote: "I'm in!",
+          name: 'Sara',
+          role: 'Co-founder, on hearing the vision in March 2026'
+        }
+      ];
+
+      const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let isReduced = reduceMotionQuery.matches;
+      reduceMotionQuery.addEventListener('change', (e) => {
+        isReduced = e.matches;
+      });
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      // 1. Word-by-word blur-to-sharp headline split
+      const headline = $('#heroHeadline');
+      if (headline) {
+        const text = headline.textContent.trim();
+        const words = text.split(/\s+/);
+        headline.textContent = '';
+        words.forEach((word, i) => {
+          const span = document.createElement('span');
+          span.className = 'hero-word';
+          if (word === 'safety' || word === 'dignity') span.classList.add('em');
+          span.style.setProperty('--wi', String(i));
+          span.textContent = word;
+          headline.appendChild(span);
+          if (i < words.length - 1) headline.appendChild(document.createTextNode(' '));
+        });
+      }
+
+      // 2. Scroll Progress Bar, Shrinking Header, Active Nav, Wave Parallax & Chocolate Bar Progress
+      const header = $('#siteHeader');
+      const progressBar = $('#scrollProgress');
+      const navLinks = $$('.nav-link');
+      const sections = ['our-story', 'donate', 'voices'].map((id) => document.getElementById(id)).filter(Boolean);
+      const waveSvgs = $$('[data-wave]');
+      const beatCards = $$('[data-beat]');
+      const chocSquares = $$('[data-beat-link]');
+      const chocCount = $('#chocCount');
+
+      let scrollTicking = false;
+      function onScrollFrame() {
+        scrollTicking = false;
+        const y = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+
+        if (progressBar) progressBar.style.transform = `scaleX(${pct.toFixed(4)})`;
+        if (header) header.classList.toggle('scrolled', y > 24);
+
+        const mid = y + window.innerHeight * 0.35;
+        let currentNav = '';
+        sections.forEach((sec) => {
+          if (sec.offsetTop <= mid) currentNav = sec.id;
+        });
+        navLinks.forEach((link) => {
+          link.classList.toggle('is-active', link.dataset.nav === currentNav);
+        });
+
+        // Chocolate bar 5-square snap progress
+        let activeBeat = 1;
+        beatCards.forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.56) {
+            activeBeat = Math.max(activeBeat, Number(card.dataset.beat) || 1);
+          }
+        });
+        chocSquares.forEach((sq) => {
+          const n = Number(sq.dataset.beatLink);
+          sq.classList.toggle('snapped', n <= activeBeat);
+        });
+        if (chocCount) chocCount.textContent = `${activeBeat} / 5`;
+
+        // Gentle horizontal wave slide on scroll
+        if (!isReduced) {
+          waveSvgs.forEach((svg) => {
+            const factor = Number(svg.dataset.wave) || 0.05;
+            const shift = ((y * factor) % 90) - 45;
+            svg.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+          });
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(onScrollFrame);
+        }
+      }, { passive: true });
+      onScrollFrame();
+
+      // Mobile Navigation Drawer
+      const menuToggle = $('#menuToggle');
+      const mobileDrawer = $('#mobileDrawer');
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener('click', () => {
+          const open = mobileDrawer.classList.toggle('open');
+          menuToggle.setAttribute('aria-expanded', String(open));
+        });
+        mobileDrawer.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', () => {
+            mobileDrawer.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 3. IntersectionObserver: Scroll Reveals, NORC Count-Up & 89% Ring
+      function animateNumber(el) {
+        if (el.dataset.counted) return;
+        el.dataset.counted = '1';
+        const target = Number(el.dataset.target) || 0;
+        if (isReduced) {
+          el.textContent = String(target);
+          return;
+        }
+        const dur = 1400;
+        const t0 = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(Math.round(target * eased));
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      const norcRing = $('#norcRing');
+      const revealEls = $$('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            el.classList.add('in-view');
+            el.querySelectorAll('.count-num').forEach(animateNumber);
+            if (el.id === 'beat-2' && norcRing) {
+              const circumference = 264;
+              norcRing.style.strokeDashoffset = String(circumference * (1 - 0.89));
+            }
+            io.unobserve(el);
+          });
+        }, { threshold: 0.14 });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => {
+          el.classList.add('in-view');
+          el.querySelectorAll('.count-num').forEach((n) => { n.textContent = n.dataset.target; });
+        });
+        if (norcRing) norcRing.style.strokeDashoffset = String(264 * (1 - 0.89));
+      }
+
+      // 4. Desktop Custom Cursor, Magnetic Primary Buttons, Click Ripples & 3D Card Tilt
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const cursor = $('#goldenCursor');
+
+      if (isFinePointer && cursor && !isReduced) {
+        let cx = -100, cy = -100;
+        window.addEventListener('pointermove', (e) => {
+          cx = e.clientX - 9;
+          cy = e.clientY - 9;
+          cursor.classList.add('active');
+          cursor.style.setProperty('--cx', `${cx}px`);
+          cursor.style.setProperty('--cy', `${cy}px`);
+          if (!cursor.classList.contains('grow')) {
+            cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) scale(1)`;
+          }
+        }, { passive: true });
+
+        $$('a, button, .chip, .tilt-card').forEach((el) => {
+          el.addEventListener('mouseenter', () => cursor.classList.add('grow'));
+          el.addEventListener('mouseleave', () => {
+            cursor.classList.remove('grow');
+            cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) scale(1)`;
+          });
+        });
+
+        $$('.magnetic').forEach((btn) => {
+          btn.addEventListener('pointermove', (e) => {
+            if (isReduced) return;
+            const r = btn.getBoundingClientRect();
+            const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+            const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+            btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          });
+          btn.addEventListener('pointerleave', () => {
+            btn.style.transform = '';
+          });
+        });
+
+        $$('.tilt-card').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            if (isReduced) return;
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = `perspective(700px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg) translateY(-4px)`;
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      // Button Ripple
+      $$('.btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          if (isReduced) return;
+          const r = btn.getBoundingClientRect();
+          const size = Math.max(r.width, r.height);
+          const ink = document.createElement('span');
+          ink.className = 'ripple-ink';
+          ink.style.width = `${size}px`;
+          ink.style.height = `${size}px`;
+          ink.style.left = `${(e.clientX || r.left + r.width / 2) - r.left - size / 2}px`;
+          ink.style.top = `${(e.clientY || r.top + r.height / 2) - r.top - size / 2}px`;
+          btn.appendChild(ink);
+          setTimeout(() => ink.remove(), 650);
+        });
+      });
+
+      // 5. Floating Golden Sparkles Canvas (Hero w/ Mouse Parallax + Donate Section)
+      function initSparkleCanvas(canvasEl, count, enableParallax) {
+        if (!canvasEl || !canvasEl.getContext || isReduced) return;
+        const ctx = canvasEl.getContext('2d');
+        let w = 0, h = 0, mx = 0, my = 0, active = true;
+
+        const resize = () => {
+          const rect = canvasEl.parentElement.getBoundingClientRect();
+          w = Math.max(300, Math.round(rect.width));
+          h = Math.max(240, Math.round(rect.height));
+          canvasEl.width = w;
+          canvasEl.height = h;
+        };
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        if (enableParallax && isFinePointer) {
+          canvasEl.parentElement.addEventListener('pointermove', (e) => {
+            mx = (e.clientX / window.innerWidth - 0.5) * 26;
+            my = (e.clientY / window.innerHeight - 0.5) * 18;
+          }, { passive: true });
+        }
+
+        const motes = Array.from({ length: count }, (_, i) => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 1.4 + (i % 4) * 1.1,
+          vy: 0.00035 + (i % 5) * 0.00018,
+          depth: 0.4 + (i % 4) * 0.35,
+          phase: Math.random() * Math.PI * 2
+        }));
+
+        if ('IntersectionObserver' in window) {
+          const vis = new IntersectionObserver((entries) => {
+            active = entries[0].isIntersecting;
+          });
+          vis.observe(canvasEl.parentElement);
+        }
+
+        function tick(now) {
+          if (active && !isReduced) {
+            const t = now * 0.001;
+            ctx.clearRect(0, 0, w, h);
+            for (let i = 0; i < motes.length; i++) {
+              const m = motes[i];
+              m.y = (m.y - m.vy + 1) % 1;
+              const px = m.x * w + Math.sin(t + m.phase) * 10 + mx * m.depth;
+              const py = m.y * h + my * m.depth;
+              const alpha = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(t * 1.6 + m.phase));
+              ctx.beginPath();
+              ctx.arc(px, py, m.r, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(246, 215, 139, ${alpha.toFixed(2)})`;
+              ctx.fill();
+            }
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      initSparkleCanvas($('#heroParticles'), 30, true);
+      initSparkleCanvas($('#donateSparkles'), 22, false);
+
+      // 6. Donation Selector & Chocolate/Gold Confetti Burst
+      const chips = $$('.chip');
+      const customRow = $('#customAmountRow');
+      const customInput = $('#customAmountInput');
+      const rotatingLine = $('#donateRotatingLine');
+      const donateNoteMessages = [
+        'Every gift moves a senior closer to safe, dignified care.'
+      ];
+
+      function spawnConfettiBurst(originEl) {
+        if (isReduced || !originEl) return;
+        const r = originEl.getBoundingClientRect();
+        const ox = r.left + r.width / 2;
+        const oy = r.top + r.height / 2;
+        const colors = ['#E3A72F', '#F6D78B', '#3B2314', '#7B4A2B', '#B5485B'];
+
+        for (let i = 0; i < 16; i++) {
+          const p = document.createElement('span');
+          p.className = 'fx-piece';
+          const size = 5 + (i % 4) * 2;
+          p.style.width = `${size}px`;
+          p.style.height = `${size}px`;
+          p.style.borderRadius = i % 2 === 0 ? '50%' : '2px';
+          p.style.background = colors[i % colors.length];
+          p.style.left = `${ox}px`;
+          p.style.top = `${oy}px`;
+          document.body.appendChild(p);
+
+          const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.3;
+          const dist = 36 + Math.random() * 64;
+          const dx = Math.cos(angle) * dist;
+          const dy = Math.sin(angle) * dist - 22;
+
+          p.animate([
+            { transform: 'translate3d(0,0,0) rotate(0deg) scale(1)', opacity: 1 },
+            { transform: `translate3d(${dx}px, ${dy}px, 0) rotate(${Math.random() * 240}deg) scale(0.4)`, opacity: 0 }
+          ], {
+            duration: 680 + Math.random() * 240,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'forwards'
+          });
+          setTimeout(() => p.remove(), 980);
+        }
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+          chip.setAttribute('aria-pressed', 'true');
+          const isOther = chip.dataset.amount === 'other';
+          if (customRow) customRow.classList.toggle('show', isOther);
+          if (isOther && customInput) customInput.focus();
+          if (rotatingLine) {
+            rotatingLine.textContent = donateNoteMessages[0];
+          }
+          spawnConfettiBurst(chip);
+        });
+      });
+
+      // 7. Live Countdown to Dec 17, 2026
+      const cdDays = $('#cdDays'), cdHours = $('#cdHours'), cdMins = $('#cdMins'), cdSecs = $('#cdSecs');
+      const eventTarget = new Date(2026, 11, 17, 0, 0, 0);
+      function updateCountdown() {
+        const now = new Date();
+        const diff = eventTarget - now;
+        if (diff <= 0) {
+          const box = $('#eventCountdown');
+          if (box) box.innerHTML = '<div class="cd-cell" style="grid-column:1/-1"><b>December 17, 2026</b><span>Event Day</span></div>';
+          return;
+        }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        if (cdDays) cdDays.textContent = String(d);
+        if (cdHours) cdHours.textContent = String(h).padStart(2, '0');
+        if (cdMins) cdMins.textContent = String(m).padStart(2, '0');
+        if (cdSecs) cdSecs.textContent = String(s).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // 8. Testimonials / "From our founders" Accessible Carousel
+      const voicesData = TESTIMONIALS.length > 0 ? TESTIMONIALS : FOUNDER_VOICES;
+      const voicesTitle = $('#voices-title');
+      const voicesSubtitle = $('#voicesSubtitle');
+      if (TESTIMONIALS.length > 0) {
+        if (voicesTitle) voicesTitle.textContent = 'Community voices';
+        if (voicesSubtitle) voicesSubtitle.textContent = 'Stories shared by neighbors, families, and volunteers.';
+      }
+
+      const track = $('#carouselTrack');
+      const dotsWrap = $('#carouselDots');
+      const carousel = $('#voicesCarousel');
+      let slideIdx = 0;
+      let autoTimer = null;
+
+      if (track && dotsWrap) {
+        voicesData.forEach((item, i) => {
+          const slide = document.createElement('div');
+          slide.className = 'slide';
+          slide.setAttribute('role', 'tabpanel');
+          slide.setAttribute('aria-label', `Slide ${i + 1} of ${voicesData.length}`);
+
+          const bq = document.createElement('blockquote');
+          bq.textContent = `"${item.quote}"`;
+          const meta = document.createElement('div');
+          meta.className = 'slide-meta';
+          meta.textContent = item.name;
+          const role = document.createElement('span');
+          role.textContent = item.role;
+          meta.appendChild(role);
+
+          slide.appendChild(bq);
+          slide.appendChild(meta);
+          track.appendChild(slide);
+
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'c-dot';
+          dot.setAttribute('role', 'tab');
+          dot.setAttribute('aria-label', `Show voice ${i + 1}`);
+          dot.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+          dot.addEventListener('click', () => goToSlide(i));
+          dotsWrap.appendChild(dot);
+        });
+      }
+
+      function goToSlide(idx) {
+        const total = voicesData.length;
+        slideIdx = (idx + total) % total;
+        if (track) track.style.transform = `translate3d(${-slideIdx * 100}%, 0, 0)`;
+        $$('.c-dot').forEach((d, i) => d.setAttribute('aria-selected', i === slideIdx ? 'true' : 'false'));
+      }
+
+      function startAuto() {
+        stopAuto();
+        if (isReduced || voicesData.length < 2) return;
+        autoTimer = setInterval(() => goToSlide(slideIdx + 1), 5500);
+      }
+      function stopAuto() {
+        if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+      }
+
+      $('#prevVoice')?.addEventListener('click', () => { goToSlide(slideIdx - 1); startAuto(); });
+      $('#nextVoice')?.addEventListener('click', () => { goToSlide(slideIdx + 1); startAuto(); });
+
+      if (carousel) {
+        carousel.addEventListener('mouseenter', stopAuto);
+        carousel.addEventListener('mouseleave', startAuto);
+        carousel.addEventListener('focusin', stopAuto);
+        carousel.addEventListener('focusout', startAuto);
+        carousel.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); goToSlide(slideIdx - 1); }
+          if (e.key === 'ArrowRight') { e.preventDefault(); goToSlide(slideIdx + 1); }
+        });
+
+        let touchX = 0;
+        const vp = $('#carouselViewport');
+        if (vp) {
+          vp.addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+          vp.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].clientX - touchX;
+            if (Math.abs(diff) > 40) {
+              goToSlide(diff < 0 ? slideIdx + 1 : slideIdx - 1);
+              startAuto();
+            }
+          }, { passive: true });
+        }
+      }
+      startAuto();
+
+      // 9. Logo Easter Egg (Drop & Bounce Chocolate Squares)
+      const brandBtn = $('#brandEasterEgg');
+      if (brandBtn) {
+        brandBtn.addEventListener('click', () => {
+          if (isReduced) return;
+          const rect = brandBtn.getBoundingClientRect();
+          for (let i = 0; i < 6; i++) {
+            const sq = document.createElement('div');
+            sq.className = 'fx-piece';
+            sq.style.width = '18px';
+            sq.style.height = '18px';
+            sq.style.borderRadius = '4px';
+            sq.style.background = i % 2 === 0 ? '#3B2314' : '#7B4A2B';
+            sq.style.border = '1.5px solid #E3A72F';
+            sq.style.left = `${rect.left + 20 + i * 22}px`;
+            sq.style.top = `${rect.bottom}px`;
+            document.body.appendChild(sq);
+
+            const fall = 120 + Math.random() * 80;
+            const drift = (Math.random() - 0.5) * 44;
+            sq.animate([
+              { transform: 'translate3d(0,0,0) rotate(0deg)', opacity: 1 },
+              { transform: `translate3d(${drift * 0.6}px, ${fall}px, 0) rotate(90deg)`, opacity: 1, offset: 0.65 },
+              { transform: `translate3d(${drift * 0.85}px, ${fall - 26}px, 0) rotate(130deg)`, opacity: 0.9, offset: 0.82 },
+              { transform: `translate3d(${drift}px, ${fall + 10}px, 0) rotate(170deg)`, opacity: 0 }
+            ], {
+              duration: 950 + i * 60,
+              easing: 'ease-in',
+              fill: 'forwards'
+            });
+            setTimeout(() => sq.remove(), 1400);
+          }
+        });
+      }
+
+      // 10. Back to Top & Accessible Privacy Policy Modal with Focus Trap
+      $('#backToTopBtn')?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: isReduced ? 'auto' : 'smooth' });
+      });
+
+      const privacyModal = $('#privacyModal');
+      const openPrivacyBtn = $('#openPrivacyBtn');
+      const closePrivacyBtn = $('#closePrivacyBtn');
+      let lastTrigger = null;
+
+      function openPrivacy() {
+        if (!privacyModal) return;
+        lastTrigger = document.activeElement;
+        privacyModal.classList.add('open');
+        privacyModal.setAttribute('aria-hidden', 'false');
+        closePrivacyBtn?.focus();
+      }
+      function closePrivacy() {
+        if (!privacyModal) return;
+        privacyModal.classList.remove('open');
+        privacyModal.setAttribute('aria-hidden', 'true');
+        if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+      }
+
+      openPrivacyBtn?.addEventListener('click', openPrivacy);
+      closePrivacyBtn?.addEventListener('click', closePrivacy);
+      privacyModal?.addEventListener('click', (e) => {
+        if (e.target === privacyModal) closePrivacy();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!privacyModal || !privacyModal.classList.contains('open')) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closePrivacy();
+          return;
+        }
+        if (e.key === 'Tab') {
+          const focusables = Array.from(privacyModal.querySelectorAll('button, a, [tabindex]:not([tabindex="-1"])'));
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

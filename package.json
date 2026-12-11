@@ -1,0 +1,7 @@
+{
+  "name": "sweet-golden-giving",
+  "private": true,
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  }
+}
