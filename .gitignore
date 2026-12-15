@@ -4,5 +4,6 @@ node_modules
 index.backup-*.html
 index (1).html
 video_1796330747381314.mp4
+*.zip
 .DS_Store
 Thumbs.db

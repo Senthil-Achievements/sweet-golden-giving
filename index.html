@@ -29,8 +29,8 @@
 <meta name="twitter:title" content="Sweet Golden Giving | Fund a Bed for a Senior">
 <meta name="twitter:description" content="A nonprofit chocolate shop in Wake County, NC helping fund nursing-home and memory-care beds for seniors in the forgotten middle.">
 <meta name="twitter:image" content="https://sweet-golden-giving.vercel.app/popup-table.jpg">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8D%AB%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A1810'/%3E%3Ctext x='6' y='50' font-size='48'%3E%F0%9F%8D%AB%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="logo-mark.png">
+<link rel="apple-touch-icon" href="logo-mark.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -126,8 +126,9 @@ body:not(.welcome-active):not(.welcome-arch) .era-hero-stage.stack-card{transfor
 .era-w-watermark{position:absolute;left:50%;top:47%;transform:translate3d(-50%,-50%,0) rotate(-9deg);font-family:"Pinyon Script",cursive;font-size:clamp(170px,28vw,430px);line-height:.85;color:rgba(229,190,114,.055);white-space:nowrap;pointer-events:none;user-select:none;z-index:6;transition:opacity .9s ease,transform 1.9s cubic-bezier(.42,0,.18,1)}
 .era-welcome.stage-arch .era-w-watermark{opacity:0;transform:translate3d(-50%,-56%,0) rotate(-9deg) scale(1.06)}
 
-/* Top Botanical 4-Petal Filigree Crest in Champagne Gold */
-.era-w-crest{position:absolute;top:clamp(26px,4.2vh,46px);left:50%;transform:translate3d(-50%,0,0);z-index:8;width:44px;height:44px;color:var(--gold-2);opacity:0;animation:ewFadeDown .85s .1s cubic-bezier(.22,1,.36,1) forwards;transition:opacity .9s ease,transform 1.4s cubic-bezier(.42,0,.18,1)}
+/* Top Crest Emblem in Champagne Gold */
+.era-w-crest{position:absolute;top:clamp(22px,3.8vh,42px);left:50%;transform:translate3d(-50%,0,0);z-index:8;width:58px;height:58px;border-radius:50%;background:rgba(255,252,247,.95);padding:5px;border:1px solid rgba(227,167,47,.45);box-shadow:0 6px 20px rgba(28,22,16,.42);display:grid;place-items:center;opacity:0;animation:ewFadeDown .85s .1s cubic-bezier(.22,1,.36,1) forwards;transition:opacity .9s ease,transform 1.4s cubic-bezier(.42,0,.18,1)}
+.era-w-crest img{width:100%;height:100%;object-fit:contain;display:block}
 .era-welcome.stage-arch .era-w-crest{opacity:.9;transform:translate3d(-50%,0,0) scale(.88)}
 .era-welcome.stage-expand .era-w-crest{opacity:0;transform:translate3d(-50%,-24px,0) scale(.78)}
 
@@ -238,7 +239,7 @@ body.on-video .nav,body.on-video .era-sideline,body.on-video .era-sideline-right
 .era-rot-emblem:hover{transform:scale(1.07)}
 .era-rot-ring{position:absolute;inset:0;width:100%;height:100%;animation:eraSpin 24s linear infinite}
 .era-rot-ring text{font-family:var(--sans);font-size:7.5px;font-weight:700;letter-spacing:3.2px;text-transform:uppercase;fill:#FFF8EC}
-.era-rot-center{width:28px;height:28px;color:var(--gold-2)}
+.era-rot-center{width:46px;height:46px;border-radius:50%;background:rgba(255,252,247,.95);padding:4px;border:1px solid rgba(227,167,47,.42);box-shadow:0 4px 14px rgba(28,22,16,.42);object-fit:contain;display:block}
 
 .era-stage-cta-stack{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:12px}
 .era-stage-main-cta{display:flex;flex-direction:column;align-items:flex-end;text-decoration:none;color:#FFF8EC;transition:color .3s}
@@ -300,7 +301,7 @@ body.welcome-active .era-stage-vista{transform:translateY(48px) scale(.97)}
 .era-stage-palm.right{right:0;transform:scaleX(-1);animation-delay:-3.5s}
 @keyframes palmSway{from{transform:rotate(-1.8deg)}to{transform:rotate(1.8deg)}}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand svg{width:26px;height:26px;flex:none}
+.brand svg,.brand-logo-img{width:34px;height:34px;flex:none;object-fit:contain;display:block}
 .brand span{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;color:var(--ink)}
 .nav-links{display:none;gap:26px;align-items:center}
 .nav-links a{text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2);position:relative;transition:color .25s}
@@ -314,8 +315,12 @@ body.welcome-active .era-stage-vista{transform:translateY(48px) scale(.97)}
 @media(min-width:960px){.nav-links{display:flex}.menu-btn,.mobile-menu,.mobile-menu.open{display:none}}
 
 /* Hero — Full-Width Handwritten Pen Headline + Raised 3D CTAs */
-.hero{position:relative;z-index:20;padding:clamp(120px,12vw,160px) 0 40px;border-bottom:0;background:linear-gradient(180deg,rgba(255,252,247,0) calc(100% - 40px),#FFFCF7 100%),radial-gradient(ellipse 80% 60% at 75% 20%,rgba(227,167,47,.16),transparent 65%),radial-gradient(ellipse 60% 50% at 15% 85%,rgba(229,190,114,.10),transparent 60%),var(--paper)}
+.hero{position:relative;z-index:20;padding:clamp(98px,9.5vw,134px) 0 40px;border-bottom:0;background:linear-gradient(180deg,rgba(255,252,247,0) calc(100% - 40px),#FFFCF7 100%),radial-gradient(ellipse 80% 60% at 75% 20%,rgba(227,167,47,.16),transparent 65%),radial-gradient(ellipse 60% 50% at 15% 85%,rgba(229,190,114,.10),transparent 60%),var(--paper)}
 .hero-copy{max-width:1100px;margin:0 auto;text-align:center}
+.hero-brand-logo{width:clamp(190px,24vw,268px);margin:0 auto clamp(10px,1.6vw,18px);display:flex;justify-content:center;align-items:center}
+.hero-brand-logo img{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 18px rgba(74,53,32,.10))}
+.hero-copy.pen-ready .hero-brand-logo{opacity:0;transform:translateY(12px)}
+.hero-copy.pen-write .hero-brand-logo{animation:heroCtaRise .65s cubic-bezier(.22,1,.36,1) .05s both}
 .hero h1.sgg-hand{font-family:"Caveat",var(--serif);font-weight:700;font-size:clamp(48px,9vw,128px);line-height:1.1;letter-spacing:-.012em;color:#2A1810;margin:0 auto;max-width:1100px;text-wrap:balance}
 @media(max-width:374px){.hero .wrap{padding-left:20px;padding-right:20px}}
 .hand-line{position:relative;display:block;width:fit-content;max-width:100%;margin:0 auto}
@@ -357,6 +362,7 @@ body.welcome-active .era-stage-vista{transform:translateY(48px) scale(.97)}
 @keyframes heroCtaRise{to{opacity:1;translate:0 0}}
 @keyframes heroBreath{0%,100%{filter:drop-shadow(0 10px 14px rgba(227,167,47,.16))}50%{filter:drop-shadow(0 18px 26px rgba(227,167,47,.4))}}
 @media(prefers-reduced-motion:reduce){
+  .hero-copy .hero-brand-logo{opacity:1!important;transform:none!important}
   .hero-copy .hand-line-text{clip-path:none!important}
   .hero-copy .pen-nib{display:none!important}
   .hero-copy .hand-underline path{stroke-dashoffset:0!important}
@@ -1267,7 +1273,7 @@ footer{position:relative;z-index:30}
   .nav .wrap{height:56px;max-width:none;padding:0 8px 0 16px;gap:8px;border-radius:28px;overflow:hidden;background:rgba(255,255,255,.94);border:1px solid rgba(42,24,16,.55);box-shadow:0 8px 24px rgba(42,24,16,.08)}
   .nav.scrolled .wrap{background:#FFFCF7;border:1px solid rgba(42,24,16,.75);box-shadow:0 12px 30px rgba(42,24,16,.12)}
   .brand{flex:1 1 auto;min-width:0;gap:8px;overflow:hidden}
-  .brand svg{width:22px;height:22px}
+  .brand svg,.brand-logo-img{width:28px;height:28px}
   .brand span{font-size:clamp(16px,4.6vw,19px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .menu-btn{margin-left:8px}
   .menu-btn:hover,.menu-btn:active{background:rgba(227,167,47,.16)}
@@ -1279,7 +1285,8 @@ footer{position:relative;z-index:30}
   @keyframes menuLinkIn{to{opacity:1;transform:none}}
 
   /* hero: headline clipping + rhythm */
-  .hero{padding:112px 0 36px}
+  .hero{padding:92px 0 36px}
+  .hero-brand-logo{width:clamp(160px,46vw,210px);margin-bottom:12px}
   .hero .wrap{padding-left:20px;padding-right:20px}
   .hero-copy{width:100%;max-width:100%;box-sizing:border-box;overflow:visible}
   .hero h1.sgg-hand{font-size:clamp(34px,10.5vw,52px);line-height:1.18;width:100%;max-width:100%;box-sizing:border-box;overflow:visible;overflow-wrap:break-word;hyphens:manual;text-wrap:balance;margin:0 auto;text-align:center}
@@ -1813,13 +1820,9 @@ body.on-video .sgg-chapter-pill,body.welcome-active .sgg-chapter-pill{opacity:0;
   <!-- Subtle Golden-Cocoa Calligraphic Watermark -->
   <div class="era-w-watermark" aria-hidden="true">The Willows</div>
 
-  <!-- Top Center 4-Petal Botanical Filigree Emblem in Champagne Gold -->
+  <!-- Top Center Brand Crest Emblem -->
   <div class="era-w-crest" aria-hidden="true">
-    <svg viewBox="0 0 48 48" fill="none">
-      <path d="M24 6C26.5 13 30 16.5 37 19C30 21.5 26.5 25 24 32C21.5 25 18 21.5 11 19C18 16.5 21.5 13 24 6Z" stroke="currentColor" stroke-width="1.5" transform="translate(0,5)"/>
-      <path d="M24 10C21 15 16 17 12 14C15 18 13 23 8 24C13 25 15 30 12 34C16 31 21 33 24 38C27 33 32 31 36 34C33 30 35 25 40 24C35 23 33 18 36 14C32 17 27 15 24 10Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
-      <circle cx="24" cy="24" r="2.3" fill="currentColor"/>
-    </svg>
+    <img src="logo-mark.png" alt="" width="48" height="48">
   </div>
 
   <!-- Stage 2 & 3: True Transparent Architectural Arch Portal Cutout (Opens Directly into the Real Hero Section Behind It) -->
@@ -1874,7 +1877,7 @@ body.on-video .sgg-chapter-pill,body.welcome-active .sgg-chapter-pill{opacity:0;
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="#top" class="brand" aria-label="Sweet Golden Giving home">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34s-12-7.4-12-16a7 7 0 0 1 12-4.9A7 7 0 0 1 32 18c0 8.6-12 16-12 16z" fill="none" stroke="#E3A72F" stroke-width="2.4"/><path d="M20 30V16M20 20c-2-3-5-3-6-2M20 23c2-3 5-3 6-2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      <img class="brand-logo-img" src="logo-mark.png" alt="" width="34" height="34" aria-hidden="true">
       <span>Sweet Golden Giving</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
@@ -1934,10 +1937,7 @@ body.on-video .sgg-chapter-pill,body.welcome-active .sgg-chapter-pill{opacity:0;
               <defs><path id="eraCirclePath" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"/></defs>
               <text><textPath href="#eraCirclePath">GOLDEN GIVING &#160;&#160; SWEET &#160;&#160; GOLDEN GIVING &#160;&#160; SWEET &#160;&#160;</textPath></text>
             </svg>
-            <svg class="era-rot-center" viewBox="0 0 48 48" fill="none">
-              <path d="M24 10C21 15 16 17 12 14C15 18 13 23 8 24C13 25 15 30 12 34C16 31 21 33 24 38C27 33 32 31 36 34C33 30 35 25 40 24C35 23 33 18 36 14C32 17 27 15 24 10Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-              <circle cx="24" cy="24" r="2.4" fill="currentColor"/>
-            </svg>
+            <img class="era-rot-center" src="logo-mark.png" alt="Sweet Golden Giving logo" width="46" height="46">
           </a>
           <div class="era-stage-cta-stack">
             <a href="#give" class="era-stage-main-cta" tabindex="-1">
@@ -2029,6 +2029,9 @@ body.on-video .sgg-chapter-pill,body.welcome-active .sgg-chapter-pill{opacity:0;
     </div>
     <div class="wrap">
       <div class="hero-copy">
+        <div class="hero-brand-logo">
+          <img src="logo.png" alt="Sweet Golden Giving" width="772" height="608" loading="eager" decoding="async">
+        </div>
         <h1 class="sgg-hand" aria-label="Every sweet moment helps a senior find safety &amp; dignity in care.">
           <span class="hand-line" aria-hidden="true" style="--i:0">
             <span class="hand-line-text">Every sweet moment</span>
@@ -2723,8 +2726,8 @@ body.on-video .sgg-chapter-pill,body.welcome-active .sgg-chapter-pill{opacity:0;
         <p class="give-trust" id="donateOrgTaxNote" hidden></p>
         <p class="give-trust">Your gift helps fund a nursing‑home or memory‑care bed for a senior who cannot afford it.</p>
 
-        <p class="give-contact">Questions? Email <a href="mailto:sara@sweetgoldengiving.org">sara@sweetgoldengiving.org</a>.</p>
-        <a class="give-other" href="mailto:sara@sweetgoldengiving.org?subject=Giving%20to%20Sweet%20Golden%20Giving">Prefer to give another way? Email us.</a>
+        <p class="give-contact">Questions? Email <a href="mailto:info@sweetgoldengiving.org">info@sweetgoldengiving.org</a>.</p>
+        <a class="give-other" href="mailto:info@sweetgoldengiving.org?subject=Giving%20to%20Sweet%20Golden%20Giving">Prefer to give another way? Email us.</a>
       </div>
     </div>
     </div>
@@ -2754,7 +2757,7 @@ body.on-video .sgg-chapter-pill,body.welcome-active .sgg-chapter-pill{opacity:0;
           <span class="tag">Volunteer role</span>
           <h3>Grant Researcher &amp; Writer</h3>
           <p>Help us find grant opportunities and tell our story to the funders who can help seniors in the forgotten middle.</p>
-          <a class="role-cta" href="mailto:sara@sweetgoldengiving.org?subject=Volunteer%3A%20Grant%20Researcher%20%26%20Writer">Email us about this role <span class="arr-in" aria-hidden="true">→</span></a>
+          <a class="role-cta" href="mailto:info@sweetgoldengiving.org?subject=Volunteer%3A%20Grant%20Researcher%20%26%20Writer">Email us about this role <span class="arr-in" aria-hidden="true">→</span></a>
         </article>
         <article class="role" data-role-card>
           <span class="role-ico" role="img" aria-label="A speech bubble with a heart">
@@ -2766,7 +2769,7 @@ body.on-video .sgg-chapter-pill,body.welcome-active .sgg-chapter-pill{opacity:0;
           <span class="tag">Volunteer role</span>
           <h3>Social Media &amp; Marketing</h3>
           <p>Help us share Sweet Golden Giving with the world as we launch our presence and spread the word.</p>
-          <a class="role-cta" href="mailto:sara@sweetgoldengiving.org?subject=Volunteer%3A%20Social%20Media%20%26%20Marketing">Email us about this role <span class="arr-in" aria-hidden="true">→</span></a>
+          <a class="role-cta" href="mailto:info@sweetgoldengiving.org?subject=Volunteer%3A%20Social%20Media%20%26%20Marketing">Email us about this role <span class="arr-in" aria-hidden="true">→</span></a>
         </article>
       </div>
       <!-- CONFIRM EMAILS WITH CLIENT -->
@@ -2777,15 +2780,8 @@ body.on-video .sgg-chapter-pill,body.welcome-active .sgg-chapter-pill{opacity:0;
         </div>
         <div class="help-cta-actions">
           <span class="mail-pill">
-            <a href="mailto:sara@sweetgoldengiving.org">sara@sweetgoldengiving.org</a>
-            <button type="button" class="copy-btn" data-copy="sara@sweetgoldengiving.org" aria-label="Copy sara@sweetgoldengiving.org">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5A1.5 1.5 0 0 0 5.5 15"/></svg>
-            </button>
-            <span class="copy-note" role="status" aria-live="polite">Copied!</span>
-          </span>
-          <span class="mail-pill">
-            <a href="mailto:amanda@sweetgoldengiving.org">amanda@sweetgoldengiving.org</a>
-            <button type="button" class="copy-btn" data-copy="amanda@sweetgoldengiving.org" aria-label="Copy amanda@sweetgoldengiving.org">
+            <a href="mailto:info@sweetgoldengiving.org">info@sweetgoldengiving.org</a>
+            <button type="button" class="copy-btn" data-copy="info@sweetgoldengiving.org" aria-label="Copy info@sweetgoldengiving.org">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5A1.5 1.5 0 0 0 5.5 15"/></svg>
             </button>
             <span class="copy-note" role="status" aria-live="polite">Copied!</span>
@@ -2927,7 +2923,7 @@ body.on-video .sgg-chapter-pill,body.welcome-active .sgg-chapter-pill{opacity:0;
       <div class="foot-grid">
         <div class="foot-brand-col">
           <a href="#top" class="foot-wordmark">
-            <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34s-12-7.4-12-16a7 7 0 0 1 12-4.9A7 7 0 0 1 32 18c0 8.6-12 16-12 16z" fill="none" stroke="#E3A72F" stroke-width="2.4"/></svg>
+            <img src="logo-mark.png" alt="" width="34" height="34" style="object-fit:contain;flex:none" aria-hidden="true">
             <span>Sweet Golden Giving</span>
           </a>
           <p class="foot-motto">Honoring. Nurturing. Loving.</p>
@@ -2957,8 +2953,7 @@ body.on-video .sgg-chapter-pill,body.welcome-active .sgg-chapter-pill{opacity:0;
           <div>
             <h4>Contact</h4>
             <div class="foot-links">
-              <a href="mailto:sara@sweetgoldengiving.org">sara@sweetgoldengiving.org</a>
-              <a href="mailto:amanda@sweetgoldengiving.org">amanda@sweetgoldengiving.org</a>
+              <a href="mailto:info@sweetgoldengiving.org">info@sweetgoldengiving.org</a>
               <span>Wake County, North Carolina</span>
             </div>
           </div>
@@ -5146,7 +5141,7 @@ body.on-video .sgg-chapter-pill,body.welcome-active .sgg-chapter-pill{opacity:0;
       } catch (err) {
         submitEl.classList.remove('is-sending');
         syncSubmit();
-        say('err', 'Something went wrong. Please try again or email sara@sweetgoldengiving.org.');
+        say('err', 'Something went wrong. Please try again or email info@sweetgoldengiving.org.');
       }
     });
 
